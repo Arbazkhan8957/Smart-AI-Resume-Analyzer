@@ -93,6 +93,7 @@ export default function InterviewReadyLab({
   const [copiedSample, setCopiedSample] = useState(false);
 
   const seenQuestionsRef = useRef([]);
+  const lastPrepKeyRef = useRef('');
   const [practiceHistory, setPracticeHistory] = useState([]);
 
   // Interview Response Timer
@@ -194,8 +195,12 @@ export default function InterviewReadyLab({
   }, [targetRole, resumeText, skillsKey, difficulty, shuffleNonce]);
 
   useEffect(() => {
+    if (studioMode !== 'guided' || !targetRole) return;
+    const reqKey = `${targetRole}|${difficulty}|${shuffleNonce}|${skillsKey}|${(resumeText || '').slice(0, 60)}`;
+    if (lastPrepKeyRef.current === reqKey) return;
+    lastPrepKeyRef.current = reqKey;
     fetchPrep();
-  }, [fetchPrep]);
+  }, [studioMode, targetRole, difficulty, shuffleNonce, skillsKey, resumeText, fetchPrep]);
 
   const currentQuestions = useMemo(
     () => (data && Array.isArray(data[activeCategory]) ? data[activeCategory].map(coerceQuestionText).filter(Boolean) : []),
