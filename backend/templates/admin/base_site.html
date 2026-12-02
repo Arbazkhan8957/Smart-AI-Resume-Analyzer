@@ -1,0 +1,38 @@
+{% extends "admin/base_site.html" %}
+{% load i18n static %}
+
+{% block title %}{% if title %}{{ title }} | {% endif %}Smart AI Resume-Analyzer Admin{% endblock %}
+
+{% block extrahead %}
+{{ block.super }}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'resume/admin_custom.css' %}?v=20261129d">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('smart_resume_theme');
+      if (saved === 'dark') {
+        document.documentElement.classList.add('smart-admin-dark');
+      }
+    } catch (e) {}
+  })();
+</script>
+{% endblock %}
+
+{% block branding %}
+<div class="d-flex align-items-center py-1" style="gap: 12px;">
+    <div style="width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, #E11D48 0%, #BE185D 100%); display: inline-flex; align-items: center; justify-content: center; color: #FFFFFF; font-weight: 800; font-size: 13px; letter-spacing: 0.4px; box-shadow: 0 6px 16px rgba(225, 29, 72, 0.3);">
+        SR
+    </div>
+    <div>
+        <h1 id="site-name" style="margin: 0; font-size: 1.05rem; font-weight: 800; font-family: 'Poppins', sans-serif; letter-spacing: -0.2px; line-height: 1.2;">
+            <a href="{% url 'admin:index' %}" style="color: #E11D48; text-decoration: none;">Smart AI Resume-Analyzer Admin</a>
+        </h1>
+        <div style="font-size: 11px; opacity: 0.78; font-weight: 600;">
+            Dynamic Submissions, ATS Audits &amp; SkillMatch-FL Registry
+        </div>
+    </div>
+</div>
+{% endblock %}

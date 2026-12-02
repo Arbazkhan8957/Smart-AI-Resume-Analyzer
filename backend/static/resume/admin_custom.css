@@ -1,0 +1,1103 @@
+/* ============================================================================
+   Smart AI Resume-Analyzer Django Admin Stylesheet
+   Unified Velvet-Rose Light + Obsidian-Plum Dark Design System
+   Loaded last in <head> to override AdminLTE, Jazzmin, and Select2 cleanly.
+   ============================================================================ */
+
+:root {
+    --sr-ground: linear-gradient(135deg, #FFF5F8 0%, #FFF0F5 52%, #FFEBF2 100%);
+    --sr-surface: #FFFFFF;
+    --sr-surface-alt: #FFF7FA;
+    --sr-surface-stripe: #FFF9FB;
+    --sr-surface-hover: #FFEBF2;
+    --sr-border: #FBCFE8;
+    --sr-border-strong: rgba(225, 29, 72, 0.48);
+    --sr-text: #1F101A;
+    --sr-heading: #2B0F1C;
+    --sr-muted: #4E2D3D;
+    --sr-accent: #E11D48;
+    --sr-accent-hover: #BE185D;
+    --sr-accent-ink: #BE185D;
+    --sr-accent-soft: rgba(225, 29, 72, 0.11);
+    --sr-emerald: #047857;
+    --sr-emerald-soft: rgba(16, 185, 129, 0.14);
+    --sr-shadow-card:
+        0 3px 8px rgba(43, 15, 28, 0.055),
+        0 16px 36px -10px rgba(225, 29, 72, 0.13),
+        inset 0 1px 0 rgba(255, 255, 255, 0.94);
+    --sr-shadow-hover:
+        0 10px 22px rgba(43, 15, 28, 0.08),
+        0 24px 48px -10px rgba(225, 29, 72, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.98);
+    --sr-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+html.smart-admin-dark,
+html.theme-dark {
+    --sr-ground: radial-gradient(ellipse at 50% 0%, #1F0D1A 0%, #0F070E 65%, #090408 100%);
+    --sr-surface: #170D14;
+    --sr-surface-alt: #120910;
+    --sr-surface-stripe: #1C1019;
+    --sr-surface-hover: #251420;
+    --sr-border: rgba(244, 63, 94, 0.28);
+    --sr-border-strong: rgba(251, 113, 133, 0.56);
+    --sr-text: #FCE7F3;
+    --sr-heading: #FFFFFF;
+    --sr-muted: #F0D4E2;
+    --sr-accent: #FB7185;
+    --sr-accent-hover: #FDA4AF;
+    --sr-accent-ink: #FDA4AF;
+    --sr-accent-soft: rgba(244, 63, 94, 0.19);
+    --sr-emerald: #6EE7B7;
+    --sr-emerald-soft: rgba(16, 185, 129, 0.18);
+    --sr-shadow-card:
+        0 4px 12px rgba(0, 0, 0, 0.54),
+        0 20px 44px -12px rgba(0, 0, 0, 0.8),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    --sr-shadow-hover:
+        0 12px 28px rgba(0, 0, 0, 0.64),
+        0 24px 50px -10px rgba(225, 29, 72, 0.34),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* ============================================================================
+   Base Typography, Links & Bootstrap Helper Contrast Overrides
+   ============================================================================ */
+html,
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    color: var(--sr-text) !important;
+    background: var(--sr-ground) !important;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6,
+.content-header h1,
+.card-title,
+.card-header h5,
+.brand-text {
+    font-family: 'Poppins', 'Outfit', sans-serif !important;
+    color: var(--sr-heading) !important;
+    letter-spacing: -0.02em;
+}
+
+code, pre, .mono, .readonly pre {
+    font-family: 'JetBrains Mono', monospace !important;
+}
+
+pre, code {
+    background: var(--sr-surface-alt) !important;
+    color: var(--sr-accent-ink) !important;
+    border: 1px solid var(--sr-border);
+    border-radius: 8px;
+    padding: 2px 6px;
+}
+
+::selection {
+    background: rgba(225, 29, 72, 0.24);
+    color: var(--sr-heading);
+}
+
+/* Defeat AdminLTE accent-danger / accent-pink magenta links */
+html body a:not(.btn):not(.nav-link):not(.brand-link):not(.dropdown-item):not(.page-link):not(.button):not(.addlink):not(.changelink):not(.viewlink):not(.historylink) {
+    color: var(--sr-accent) !important;
+    font-weight: 600;
+}
+
+html body a:not(.btn):not(.nav-link):not(.brand-link):not(.dropdown-item):not(.page-link):not(.button):not(.addlink):not(.changelink):not(.viewlink):not(.historylink):hover {
+    color: var(--sr-accent-hover) !important;
+}
+
+/* Normalize Bootstrap utility text colors so Dark/Light never invert */
+html body .text-dark,
+html body .text-body,
+html body .text-black-50 {
+    color: var(--sr-heading) !important;
+}
+
+html body .text-muted,
+html body .text-secondary,
+html body .help-block,
+html body .helptext {
+    color: var(--sr-muted) !important;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--sr-surface-alt);
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(225, 29, 72, 0.42);
+    border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #E11D48;
+}
+
+/* ============================================================================
+   Main Shell & Content Header
+   ============================================================================ */
+.wrapper,
+.content-wrapper,
+.content-wrapper > .content {
+    background: transparent !important;
+    color: var(--sr-text) !important;
+}
+
+.wrapper {
+    background: var(--sr-ground) !important;
+}
+
+.content-header {
+    padding: 18px 20px 10px !important;
+}
+
+.content-header h1 {
+    color: var(--sr-heading) !important;
+    font-weight: 800 !important;
+    font-size: 1.55rem !important;
+}
+
+/* ============================================================================
+   Top Navbar (Sticky Frosted Bar + High-Contrast Icons)
+   ============================================================================ */
+html body #jazzy-navbar.main-header.navbar {
+    background: var(--sr-surface) !important;
+    color: var(--sr-heading) !important;
+    border-bottom: 1px solid var(--sr-border) !important;
+    box-shadow: var(--sr-shadow-card) !important;
+    padding: 0.55rem 1.15rem !important;
+}
+
+html body #jazzy-navbar.main-header.navbar .nav-link,
+html body #jazzy-navbar.main-header.navbar .nav-link i {
+    color: var(--sr-heading) !important;
+    font-weight: 600 !important;
+    font-size: 0.84rem !important;
+    border-radius: 10px !important;
+    transition: background-color 160ms var(--sr-ease-out), color 160ms ease, transform 150ms var(--sr-ease-out) !important;
+}
+
+html body #jazzy-navbar.main-header.navbar .nav-link {
+    padding: 0.45rem 0.85rem !important;
+    margin: 0 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    html body #jazzy-navbar.main-header.navbar .nav-link:hover,
+    html body #jazzy-navbar.main-header.navbar .nav-link:hover i {
+        background: var(--sr-surface-hover) !important;
+        color: var(--sr-accent) !important;
+        transform: translateY(-1px);
+    }
+}
+
+html body #jazzy-navbar .form-control-navbar {
+    background: var(--sr-surface-alt) !important;
+    border: 1px solid var(--sr-border) !important;
+    color: var(--sr-heading) !important;
+    border-radius: 10px 0 0 10px !important;
+    font-size: 0.82rem !important;
+}
+
+html body #jazzy-navbar .form-control-navbar::placeholder {
+    color: var(--sr-muted) !important;
+    opacity: 0.88 !important;
+}
+
+html body #jazzy-navbar .btn-navbar {
+    background: var(--sr-surface-alt) !important;
+    border: 1px solid var(--sr-border) !important;
+    border-left: none !important;
+    color: var(--sr-accent) !important;
+    border-radius: 0 10px 10px 0 !important;
+}
+
+/* Admin Navbar Synced Theme Switcher Pill */
+.sr-admin-theme-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 14px;
+    border-radius: 11px;
+    border: 1px solid var(--sr-border);
+    background: var(--sr-surface-alt);
+    color: var(--sr-heading);
+    font-size: 12px;
+    font-weight: 700;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    box-shadow: var(--sr-shadow-card);
+    transition: transform 160ms var(--sr-ease-out), border-color 160ms ease, background-color 160ms ease, box-shadow 180ms var(--sr-ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .sr-admin-theme-btn:hover {
+        border-color: var(--sr-border-strong);
+        background: var(--sr-surface-hover);
+        color: var(--sr-accent);
+        transform: translateY(-1.5px);
+        box-shadow: var(--sr-shadow-hover);
+    }
+}
+
+/* ============================================================================
+   Sidebar Drawer (High-Specificity Overrides over AdminLTE sidebar-light-*)
+   ============================================================================ */
+html body #jazzy-sidebar.main-sidebar,
+html body #jazzy-sidebar .sidebar {
+    background: var(--sr-surface) !important;
+    color: var(--sr-text) !important;
+}
+
+html body #jazzy-sidebar.main-sidebar {
+    border-right: 1px solid var(--sr-border) !important;
+    box-shadow: 8px 0 38px -10px rgba(225, 29, 72, 0.12) !important;
+}
+
+html.smart-admin-dark body #jazzy-sidebar.main-sidebar {
+    box-shadow: 10px 0 44px -8px rgba(0, 0, 0, 0.8) !important;
+}
+
+html body #jazzy-sidebar a.brand-link#jazzy-logo {
+    background: var(--sr-surface) !important;
+    color: var(--sr-heading) !important;
+    border-bottom: 1px solid var(--sr-border) !important;
+    padding: 13px 16px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+}
+
+.sr-admin-logo-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    flex-shrink: 0;
+    background: linear-gradient(135deg, #E11D48 0%, #BE185D 100%);
+    color: #FFFFFF;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 900;
+    font-size: 0.85rem;
+    letter-spacing: -0.02em;
+    box-shadow: 0 6px 16px -4px rgba(225, 29, 72, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+#jazzy-logo .brand-text {
+    display: inline-flex;
+    flex-direction: column;
+    line-height: 1.15;
+    font-weight: 800 !important;
+    color: var(--sr-heading) !important;
+    -webkit-text-fill-color: unset !important;
+    letter-spacing: -0.02em;
+    font-size: 0.96rem;
+}
+
+.sr-admin-brand-sub {
+    font-size: 0.66rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--sr-accent);
+    margin-top: 1px;
+}
+
+html body #jazzy-sidebar .user-panel {
+    border-bottom: 1px solid var(--sr-border) !important;
+}
+
+/* Fix fa-inverse white-on-white icon bug in sidebar user panel */
+html body #jazzy-sidebar .user-panel .user-profile,
+html body #jazzy-sidebar .user-panel .image i {
+    color: var(--sr-accent) !important;
+    font-size: 1.75rem;
+}
+
+html body #jazzy-sidebar .user-panel .info a,
+html body #jazzy-sidebar .user-panel .info span {
+    color: var(--sr-heading) !important;
+    font-weight: 700 !important;
+    font-size: 0.86rem;
+}
+
+html body #jazzy-sidebar .user-panel .info a:hover {
+    color: var(--sr-accent) !important;
+}
+
+html body #jazzy-sidebar .nav-sidebar .nav-header {
+    color: var(--sr-accent) !important;
+    font-size: 0.7rem !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.85rem 1rem 0.35rem !important;
+}
+
+html body #jazzy-sidebar .nav-sidebar > .nav-item > .nav-link,
+html body #jazzy-sidebar .nav-sidebar .nav-treeview > .nav-item > .nav-link {
+    border-radius: 12px !important;
+    margin: 2px 10px !important;
+    padding: 0.55rem 0.85rem !important;
+    font-weight: 600 !important;
+    font-size: 0.84rem !important;
+    color: var(--sr-muted) !important;
+    background: transparent !important;
+    border: 1px solid transparent !important;
+    transition: transform 170ms var(--sr-ease-out), background-color 150ms ease, color 150ms ease, border-color 150ms ease, box-shadow 170ms var(--sr-ease-out) !important;
+}
+
+html body #jazzy-sidebar .nav-sidebar .nav-link p {
+    color: inherit !important;
+    display: inline;
+    margin: 0;
+}
+
+html body #jazzy-sidebar .nav-sidebar .nav-link .nav-icon {
+    color: var(--sr-accent) !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    html body #jazzy-sidebar .nav-sidebar .nav-item > .nav-link:not(.active):hover {
+        background: var(--sr-surface-hover) !important;
+        color: var(--sr-heading) !important;
+        border-color: var(--sr-border) !important;
+        transform: translateX(3px);
+    }
+}
+
+html body #jazzy-sidebar .nav-sidebar .nav-item > .nav-link.active,
+html body.accent-danger #jazzy-sidebar .nav-sidebar .nav-item > .nav-link.active,
+html body[class*="sidebar-"] #jazzy-sidebar .nav-sidebar .nav-item > .nav-link.active {
+    background: linear-gradient(135deg, #E11D48 0%, #BE185D 100%) !important;
+    color: #FFFFFF !important;
+    border-color: rgba(251, 113, 133, 0.42) !important;
+    box-shadow: 0 8px 22px -4px rgba(225, 29, 72, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+    font-weight: 700 !important;
+}
+
+html body #jazzy-sidebar .nav-sidebar .nav-item > .nav-link.active .nav-icon,
+html body #jazzy-sidebar .nav-sidebar .nav-item > .nav-link.active p {
+    color: #FFFFFF !important;
+}
+
+/* ============================================================================
+   Breadcrumbs
+   ============================================================================ */
+.breadcrumb {
+    background: var(--sr-surface) !important;
+    border: 1px solid var(--sr-border) !important;
+    border-radius: 12px !important;
+    padding: 0.48rem 0.9rem !important;
+    font-size: 0.78rem !important;
+    font-weight: 600 !important;
+    box-shadow: var(--sr-shadow-card) !important;
+}
+
+.breadcrumb-item a {
+    color: var(--sr-accent) !important;
+    font-weight: 700 !important;
+}
+
+.breadcrumb-item.active,
+.breadcrumb-item + .breadcrumb-item::before {
+    color: var(--sr-muted) !important;
+}
+
+/* ============================================================================
+   Elevated Cards, Modules, Fieldsets, Inlines & Changelist Wrappers
+   ============================================================================ */
+html body .card,
+html body .info-box,
+html body .small-box,
+html body #changelist-filter,
+html body .inline-related,
+html body .inline-related .card,
+html body .inline-related .tabular,
+html body #changelist .results,
+html body fieldset.module,
+html body #jazzy-actions {
+    background: var(--sr-surface) !important;
+    border: 1px solid var(--sr-border) !important;
+    border-radius: 18px !important;
+    box-shadow: var(--sr-shadow-card) !important;
+    color: var(--sr-text) !important;
+    transition: transform 190ms var(--sr-ease-out), box-shadow 200ms var(--sr-ease-out), border-color 170ms ease !important;
+}
+
+html body #jazzy-actions {
+    padding: 1rem !important;
+}
+
+html body #changelist .results {
+    overflow: hidden;
+    margin-bottom: 1rem;
+}
+
+html body .inline-related .tabular {
+    padding: 0.5rem !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    html body .card:hover,
+    html body .info-box:hover,
+    html body .small-box:hover,
+    html body #changelist-filter:hover,
+    html body .timeline > div > .timeline-item:hover {
+        border-color: var(--sr-border-strong) !important;
+        box-shadow: var(--sr-shadow-hover) !important;
+    }
+    html body .info-box:hover,
+    html body .small-box:hover,
+    html body.dashboard .card:hover,
+    html body .timeline > div > .timeline-item:hover {
+        transform: translateY(-2.5px);
+    }
+}
+
+html body .card-header,
+html body .card-footer,
+html body .inline-group h2,
+html body #changelist-filter h2 {
+    background: var(--sr-surface-alt) !important;
+    border-bottom: 1px solid var(--sr-border) !important;
+    border-top-color: var(--sr-border) !important;
+    color: var(--sr-heading) !important;
+    font-weight: 800 !important;
+    font-family: 'Poppins', sans-serif !important;
+    padding: 0.9rem 1.15rem !important;
+}
+
+html body .card-body {
+    background: transparent !important;
+    color: var(--sr-text) !important;
+}
+
+#changelist-filter h2 {
+    border-radius: 16px 16px 0 0 !important;
+    font-size: 0.88rem !important;
+}
+
+#changelist-filter h3 {
+    color: var(--sr-accent) !important;
+    font-size: 0.76rem !important;
+    font-weight: 800 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 0.85rem 1rem 0.35rem !important;
+}
+
+#changelist-filter ul {
+    padding: 0 0.75rem 0.5rem !important;
+}
+
+#changelist-filter li a {
+    display: block;
+    padding: 5px 10px !important;
+    border-radius: 8px !important;
+    color: var(--sr-muted) !important;
+    font-weight: 600 !important;
+    font-size: 0.8rem !important;
+    transition: background-color 140ms ease, color 140ms ease !important;
+}
+
+#changelist-filter li.selected a {
+    background: linear-gradient(135deg, #E11D48 0%, #BE185D 100%) !important;
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+    box-shadow: 0 4px 12px rgba(225, 29, 72, 0.28);
+}
+
+#changelist-filter li a:hover:not(.selected a) {
+    background: var(--sr-surface-hover) !important;
+    color: var(--sr-accent) !important;
+}
+
+/* ============================================================================
+   Changelist & Dashboard Tables (Zero Mixed Stripes / Crisp Ink)
+   ============================================================================ */
+html body .table,
+html body table#result_list {
+    color: var(--sr-text) !important;
+    font-size: 0.84rem !important;
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 0 !important;
+    background: transparent !important;
+}
+
+html body .table thead th,
+html body table#result_list thead th {
+    background: var(--sr-surface-alt) !important;
+    color: var(--sr-heading) !important;
+    border-bottom: 1.5px solid var(--sr-border) !important;
+    border-top: none !important;
+    font-weight: 800 !important;
+    font-size: 0.76rem !important;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 0.85rem 1rem !important;
+    white-space: nowrap;
+}
+
+html body .table thead th a,
+html body table#result_list thead th a,
+html body table#result_list thead th span {
+    color: var(--sr-heading) !important;
+}
+
+html body .table tbody td,
+html body .table tbody th,
+html body table#result_list tbody td,
+html body table#result_list tbody th {
+    border-top: 1px solid var(--sr-border) !important;
+    color: var(--sr-text) !important;
+    padding: 0.8rem 1rem !important;
+    vertical-align: middle !important;
+}
+
+html body .table-striped tbody tr:nth-of-type(odd) td,
+html body .table-striped tbody tr:nth-of-type(odd) th,
+html body table#result_list tbody tr:nth-of-type(odd) td,
+html body table#result_list tbody tr:nth-of-type(odd) th {
+    background-color: var(--sr-surface-stripe) !important;
+}
+
+html body .table-striped tbody tr:nth-of-type(even) td,
+html body .table-striped tbody tr:nth-of-type(even) th,
+html body table#result_list tbody tr:nth-of-type(even) td,
+html body table#result_list tbody tr:nth-of-type(even) th {
+    background-color: var(--sr-surface) !important;
+}
+
+html body .table tbody th a:not(.btn):not(.button):not(.badge):not(.addlink):not(.changelink):not(.viewlink):not(.deletelink):not(.historylink),
+html body table#result_list tbody th a:not(.btn):not(.button):not(.badge):not(.addlink):not(.changelink):not(.viewlink):not(.deletelink):not(.historylink),
+html body .table tbody td a:not(.btn):not(.button):not(.badge):not(.addlink):not(.changelink):not(.viewlink):not(.deletelink):not(.historylink) {
+    color: var(--sr-accent) !important;
+    font-weight: 700 !important;
+}
+
+.dashboard .card .table .btn-group {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 6px;
+}
+
+.dashboard .card .table .btn-group > .btn {
+    border-radius: 8px !important;
+    margin-left: 0 !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    html body .table tbody tr:hover td,
+    html body .table tbody tr:hover th,
+    html body table#result_list tbody tr:hover td,
+    html body table#result_list tbody tr:hover th {
+        background-color: var(--sr-surface-hover) !important;
+    }
+}
+
+/* ============================================================================
+   Recent Actions Timeline
+   ============================================================================ */
+.timeline > div > .timeline-item {
+    background: var(--sr-surface) !important;
+    border: 1px solid var(--sr-border) !important;
+    border-radius: 14px !important;
+    color: var(--sr-text) !important;
+    box-shadow: var(--sr-shadow-card) !important;
+    transition: transform 180ms var(--sr-ease-out), box-shadow 200ms var(--sr-ease-out), border-color 170ms ease !important;
+}
+
+.timeline > div > .timeline-item > .timeline-header {
+    color: var(--sr-heading) !important;
+    border-bottom-color: var(--sr-border) !important;
+}
+
+.timeline > div > .timeline-item > .timeline-header a {
+    color: var(--sr-accent) !important;
+}
+
+.timeline > div > .timeline-item .mini.quiet,
+.timeline > div > .timeline-item .time,
+.paginator {
+    color: var(--sr-muted) !important;
+    font-weight: 600;
+}
+
+/* ============================================================================
+   Forms, Inputs, Selects, Select2, Readonly & Inline Fields
+   ============================================================================ */
+html body .form-control,
+html body input[type="text"],
+html body input[type="password"],
+html body input[type="email"],
+html body input[type="url"],
+html body input[type="number"],
+html body input[type="search"],
+html body select,
+html body .related-widget-wrapper select,
+html body textarea,
+html body .vTextField,
+html body .vLargeTextField,
+html body .vURLField,
+html body .vIntegerField,
+html body .vBigIntegerField,
+html body .vForeignKeyRawIdAdminField,
+html body .vDateField,
+html body .vTimeField,
+html body .select2-container--default .select2-selection--single,
+html body .select2-container--default .select2-selection--multiple {
+    background-color: var(--sr-surface-alt) !important;
+    background: var(--sr-surface-alt) !important;
+    color: var(--sr-heading) !important;
+    border: 1px solid var(--sr-border) !important;
+    border-radius: 11px !important;
+    transition: border-color 150ms ease, box-shadow 170ms var(--sr-ease-out), background-color 150ms ease !important;
+}
+
+html body select option {
+    background-color: var(--sr-surface) !important;
+    color: var(--sr-heading) !important;
+}
+
+html body .form-control:focus,
+html body input[type="text"]:focus,
+html body input[type="password"]:focus,
+html body input[type="email"]:focus,
+html body input[type="number"]:focus,
+html body select:focus,
+html body textarea:focus,
+html body .vTextField:focus,
+html body .vLargeTextField:focus,
+html body .select2-container--default.select2-container--open .select2-selection--single {
+    background-color: var(--sr-surface) !important;
+    background: var(--sr-surface) !important;
+    border-color: #E11D48 !important;
+    box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.2) !important;
+    outline: none !important;
+}
+
+.form-control::placeholder,
+input::placeholder,
+textarea::placeholder {
+    color: var(--sr-muted) !important;
+    opacity: 0.85 !important;
+}
+
+html body label,
+html body .col-form-label {
+    color: var(--sr-heading) !important;
+    font-weight: 700 !important;
+    font-size: 0.84rem !important;
+}
+
+html body .readonly,
+html body div.readonly {
+    background: var(--sr-surface-alt) !important;
+    color: var(--sr-text) !important;
+    border: 1px solid var(--sr-border) !important;
+    border-radius: 10px !important;
+    padding: 0.45rem 0.78rem !important;
+    font-size: 0.86rem;
+    word-break: break-word;
+}
+
+/* Select2 Dropdown Menu */
+html body .select2-container--default .select2-selection--single .select2-selection__rendered,
+html body .select2-container--default .select2-selection--multiple .select2-selection__rendered,
+html body .select2-container--default .select2-selection--single .select2-selection__clear {
+    color: var(--sr-heading) !important;
+    line-height: 30px !important;
+}
+
+html body .select2-container--default .select2-selection--single .select2-selection__placeholder {
+    color: var(--sr-muted) !important;
+}
+
+html body .select2-container--default .select2-selection--single .select2-selection__arrow b {
+    border-color: var(--sr-muted) transparent transparent transparent !important;
+}
+
+html body .select2-dropdown {
+    background: var(--sr-surface) !important;
+    border: 1px solid var(--sr-border) !important;
+    border-radius: 12px !important;
+    box-shadow: var(--sr-shadow-hover) !important;
+}
+
+html body .select2-search--dropdown .select2-search__field {
+    background: var(--sr-surface-alt) !important;
+    color: var(--sr-heading) !important;
+    border: 1px solid var(--sr-border) !important;
+    border-radius: 8px !important;
+}
+
+html body .select2-results__option {
+    color: var(--sr-text) !important;
+    background: transparent !important;
+}
+
+html body .select2-container--default .select2-results__option[aria-selected=true] {
+    background: var(--sr-accent-soft) !important;
+    color: var(--sr-heading) !important;
+    font-weight: 700 !important;
+}
+
+html body .select2-container--default .select2-results__option--highlighted[aria-selected] {
+    background: #E11D48 !important;
+    color: #FFFFFF !important;
+}
+
+/* Change-Form Tabs */
+html body .nav-tabs {
+    border-bottom: 1px solid var(--sr-border) !important;
+    gap: 4px;
+}
+
+html body .nav-tabs .nav-link {
+    color: var(--sr-muted) !important;
+    font-weight: 700 !important;
+    font-size: 0.83rem !important;
+    border-radius: 10px 10px 0 0 !important;
+    border: 1px solid transparent !important;
+    padding: 0.55rem 1rem !important;
+}
+
+html body .nav-tabs .nav-link:hover {
+    color: var(--sr-accent) !important;
+    background: var(--sr-surface-hover) !important;
+}
+
+html body .nav-tabs .nav-link.active {
+    background: var(--sr-surface) !important;
+    color: var(--sr-accent) !important;
+    border-color: var(--sr-border) var(--sr-border) var(--sr-surface) !important;
+    box-shadow: inset 0 2px 0 #E11D48 !important;
+}
+
+/* Changelist Search & Actions Bar */
+html body #changelist-search {
+    background: var(--sr-surface) !important;
+    border: 1px solid var(--sr-border) !important;
+    border-radius: 16px !important;
+    padding: 0.85rem 1rem !important;
+    margin-bottom: 1rem !important;
+    gap: 0.65rem;
+    box-shadow: var(--sr-shadow-card) !important;
+}
+
+html body .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+    background: var(--sr-surface) !important;
+    border: 1px solid var(--sr-border) !important;
+    border-radius: 14px !important;
+    padding: 0.65rem 0.95rem !important;
+    color: var(--sr-text) !important;
+    box-shadow: var(--sr-shadow-card) !important;
+}
+
+html body .actions label {
+    margin-bottom: 0 !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+html body .actions select {
+    padding: 0.35rem 0.75rem !important;
+    min-width: 200px;
+}
+
+html body .actions .action-counter {
+    color: var(--sr-muted) !important;
+    font-size: 0.8rem !important;
+    font-weight: 600 !important;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+    accent-color: #E11D48;
+}
+
+/* Date/Time Picker & M2M Selector Widgets (Eliminates Yellow/Blue/White Clashes) */
+html body .calendarbox,
+html body .clockbox,
+html body .calendar table,
+html body .selector-available,
+html body .selector-chosen {
+    background: var(--sr-surface) !important;
+    border: 1px solid var(--sr-border) !important;
+    color: var(--sr-text) !important;
+    border-radius: 12px !important;
+}
+
+html body .calendar caption,
+html body .calendarbox h2,
+html body .clockbox h2,
+html body .selector-chosen h2,
+html body .selector .selector-available h2 {
+    background: var(--sr-surface-alt) !important;
+    color: var(--sr-heading) !important;
+    border-bottom: 1px solid var(--sr-border) !important;
+}
+
+html body .selector-chosen h2 {
+    background: linear-gradient(135deg, #E11D48 0%, #BE185D 100%) !important;
+    color: #FFFFFF !important;
+}
+
+html body .calendar th,
+html body .calendar td.nonday,
+html body .selector ul.selector-chooser,
+html body .selector .selector-filter,
+html body .calendar-shortcuts {
+    background: var(--sr-surface-alt) !important;
+    color: var(--sr-muted) !important;
+    border-color: var(--sr-border) !important;
+}
+
+html body .calendar td a {
+    color: var(--sr-heading) !important;
+}
+
+html body .calendar td.selected a {
+    background: #E11D48 !important;
+    color: #FFFFFF !important;
+}
+
+/* ============================================================================
+   Dropdown Menus
+   ============================================================================ */
+html body .dropdown-menu {
+    background: var(--sr-surface) !important;
+    border: 1px solid var(--sr-border) !important;
+    border-radius: 14px !important;
+    box-shadow: var(--sr-shadow-hover) !important;
+    padding: 0.45rem !important;
+}
+
+html body .dropdown-header {
+    color: var(--sr-accent) !important;
+    font-weight: 800 !important;
+    font-size: 0.72rem !important;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+html body .dropdown-item {
+    color: var(--sr-text) !important;
+    border-radius: 9px !important;
+    font-weight: 600 !important;
+    font-size: 0.83rem !important;
+    padding: 0.5rem 0.85rem !important;
+    background: transparent !important;
+}
+
+html body .dropdown-item:hover {
+    background: var(--sr-surface-hover) !important;
+    color: var(--sr-accent) !important;
+}
+
+html body .dropdown-divider {
+    border-top-color: var(--sr-border) !important;
+}
+
+/* ============================================================================
+   Buttons & Object Tools (Kills AdminLTE Blue historylink)
+   ============================================================================ */
+html body .btn-primary,
+html body .btn-info,
+html body a.button,
+html body button.button,
+html body .object-tools a.addlink,
+html body .table td a.btn-primary,
+html body .table td a.btn-info,
+html body .table td a.changelink,
+html body .table td a.viewlink {
+    background: linear-gradient(135deg, #E11D48 0%, #BE185D 100%) !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 11px !important;
+    font-weight: 700 !important;
+    box-shadow: 0 6px 18px -4px rgba(225, 29, 72, 0.36) !important;
+    transition: transform 160ms var(--sr-ease-out), box-shadow 180ms var(--sr-ease-out), filter 150ms ease !important;
+}
+
+html body .btn-primary:not(.btn-xs),
+html body .btn-info:not(.btn-xs),
+html body a.button,
+html body button.button,
+html body .object-tools a.addlink {
+    padding: 0.5rem 1rem !important;
+}
+
+html body .btn-xs {
+    padding: 0.28rem 0.72rem !important;
+    font-size: 0.75rem !important;
+    line-height: 1.35 !important;
+    border-radius: 8px !important;
+    letter-spacing: 0.01em;
+}
+
+html body .btn-success,
+html body .table td a.btn-success,
+html body .table td a.addlink {
+    background: linear-gradient(135deg, #059669 0%, #047857 100%) !important;
+    border: none !important;
+    border-radius: 11px !important;
+    font-weight: 700 !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 6px 18px -4px rgba(5, 150, 105, 0.34) !important;
+    transition: transform 160ms var(--sr-ease-out), box-shadow 180ms var(--sr-ease-out) !important;
+}
+
+#jazzy-actions input.btn.form-control {
+    height: auto !important;
+    padding: 0.58rem 1rem !important;
+}
+
+html body .btn-secondary,
+html body .btn-default,
+html body .btn-outline-secondary,
+html body .btn-outline-info,
+html body .btn-outline-primary,
+html body .object-tools .historylink,
+html body .object-tools a.historylink {
+    background: var(--sr-surface-alt) !important;
+    color: var(--sr-heading) !important;
+    border: 1px solid var(--sr-border) !important;
+    border-radius: 11px !important;
+    font-weight: 700 !important;
+    transition: transform 160ms var(--sr-ease-out), border-color 150ms ease, background-color 150ms ease, color 150ms ease !important;
+}
+
+html body .btn-danger,
+html body a.deletelink {
+    border-radius: 11px !important;
+    font-weight: 700 !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 6px 16px -4px rgba(220, 38, 38, 0.34) !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    html body .btn-primary:hover,
+    html body .btn-info:hover,
+    html body .btn-success:hover,
+    html body a.button:hover,
+    html body button.button:hover,
+    html body .object-tools a.addlink:hover {
+        box-shadow: 0 10px 26px -4px rgba(225, 29, 72, 0.45) !important;
+        transform: translateY(-2px);
+    }
+    html body .btn-secondary:hover,
+    html body .btn-default:hover,
+    html body .btn-outline-secondary:hover,
+    html body .btn-outline-info:hover,
+    html body .btn-outline-primary:hover,
+    html body .object-tools .historylink:hover,
+    html body .object-tools a.historylink:hover {
+        background: var(--sr-surface-hover) !important;
+        border-color: var(--sr-border-strong) !important;
+        color: var(--sr-accent) !important;
+        transform: translateY(-1px);
+    }
+}
+
+/* ============================================================================
+   Pagination Pills (Including Disabled States in Dark Mode)
+   ============================================================================ */
+html body .pagination .page-link {
+    background: var(--sr-surface) !important;
+    border: 1px solid var(--sr-border) !important;
+    color: var(--sr-text) !important;
+    border-radius: 10px !important;
+    margin: 0 3px;
+    font-weight: 700 !important;
+    font-size: 0.82rem !important;
+}
+
+html body .pagination .page-item.disabled .page-link {
+    background: var(--sr-surface-alt) !important;
+    border-color: var(--sr-border) !important;
+    color: var(--sr-muted) !important;
+    opacity: 0.6;
+}
+
+html body .pagination .page-item.active .page-link {
+    background: linear-gradient(135deg, #E11D48 0%, #BE185D 100%) !important;
+    border-color: #E11D48 !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 4px 12px rgba(225, 29, 72, 0.32);
+}
+
+/* ============================================================================
+   Badges, Alerts & Error Feedback
+   ============================================================================ */
+html body .badge-info,
+html body .badge-primary {
+    background: var(--sr-accent-soft) !important;
+    color: var(--sr-accent-ink) !important;
+    border: 1px solid var(--sr-border) !important;
+    font-weight: 700 !important;
+    border-radius: 7px !important;
+}
+
+html body .badge-success {
+    background: var(--sr-emerald-soft) !important;
+    color: var(--sr-emerald) !important;
+    border: 1px solid rgba(16, 185, 129, 0.34) !important;
+    font-weight: 700 !important;
+    border-radius: 7px !important;
+}
+
+html body .alert {
+    border-radius: 14px !important;
+    border-width: 1px !important;
+    box-shadow: var(--sr-shadow-card) !important;
+    font-weight: 600 !important;
+}
+
+html.smart-admin-dark body .alert-success {
+    background: rgba(16, 185, 129, 0.14) !important;
+    border-color: rgba(16, 185, 129, 0.38) !important;
+    color: #A7F3D0 !important;
+}
+
+html.smart-admin-dark body .alert-info {
+    background: rgba(225, 29, 72, 0.14) !important;
+    border-color: rgba(244, 63, 94, 0.38) !important;
+    color: #FECDD3 !important;
+}
+
+html.smart-admin-dark body .alert-warning {
+    background: rgba(245, 158, 11, 0.15) !important;
+    border-color: rgba(245, 158, 11, 0.38) !important;
+    color: #FDE68A !important;
+}
+
+html.smart-admin-dark body .alert-danger {
+    background: rgba(239, 68, 68, 0.16) !important;
+    border-color: rgba(239, 68, 68, 0.4) !important;
+    color: #FECACA !important;
+}
+
+/* ============================================================================
+   Footer
+   ============================================================================ */
+html body .main-footer {
+    background: var(--sr-surface) !important;
+    border-top: 1px solid var(--sr-border) !important;
+    color: var(--sr-muted) !important;
+    font-size: 0.82rem !important;
+    font-weight: 600 !important;
+}

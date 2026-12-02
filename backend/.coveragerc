@@ -1,0 +1,22 @@
+[run]
+source = resume
+omit =
+    */migrations/*
+    */tests/*
+    */admin.py
+    */apps.py
+    */wsgi.py
+    */asgi.py
+    */services/webdriver_utils.py
+    */services/linkedin_scraper.py
+    */management/commands/setup_chromedriver.py
+    */management/commands/import_legacy.py
+
+[report]
+show_missing = True
+exclude_lines =
+    pragma: no cover
+    def __repr__
+    raise AssertionError
+    raise NotImplementedError
+    if __name__ == .__main__.:

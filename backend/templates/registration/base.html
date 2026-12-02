@@ -1,0 +1,557 @@
+{% load i18n static jazzmin admin_urls %}
+{% get_current_language as LANGUAGE_CODE %}
+{% get_current_language_bidi as LANGUAGE_BIDI %}
+{% get_jazzmin_settings request as jazzmin_settings %}
+{% get_jazzmin_ui_tweaks as jazzmin_ui %}
+
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE|default:"en-us" }}" {% if LANGUAGE_BIDI %}dir="rtl"{% endif %}>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+
+    <title>Smart AI Resume-Analyzer | {% block title %}{{ title }}{% endblock %}</title>
+
+    <!-- Google Fonts: Poppins, Outfit, Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Outfit:wght@500;600;700;800&family=Poppins:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="{% static "vendor/fontawesome-free/css/all.min.css" %}">
+
+    <!-- Bootstrap and adminLTE -->
+    <link rel="stylesheet" href="{% static "vendor/adminlte/css/adminlte.min.css" %}">
+
+    <!-- Custom fixes for django -->
+    <link rel="stylesheet" href="{% static "jazzmin/css/main.css" %}">
+
+    <!-- Smart AI Resume-Analyzer Luxury Theme CSS -->
+    <link rel="stylesheet" href="{% static "resume/admin_custom.css" %}?v=20261129d">
+    <script>
+        (function () {
+            try {
+                if (localStorage.getItem('smart_resume_theme') === 'dark') {
+                    document.documentElement.classList.add('theme-dark', 'smart-admin-dark');
+                }
+            } catch (e) {}
+        })();
+    </script>
+
+    <style>
+        :root {
+            --bg-page: linear-gradient(135deg, #FFF0F5 0%, #FFE4E8 45%, #FFF5F8 100%);
+            --bezel-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 228, 236, 0.7) 100%);
+            --bezel-border: rgba(254, 205, 211, 0.9);
+            --bezel-shadow: 0 4px 12px rgba(43, 15, 28, 0.05), 0 24px 56px -14px rgba(225, 29, 72, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+            --card-bg: #FFFFFF;
+            --card-border: rgba(254, 205, 211, 0.9);
+            --text-heading: #1F101A;
+            --text-body: #5E3A4A;
+            --input-bg: #FFF8FA;
+            --input-border: #FECDD3;
+            --input-text: #1F101A;
+            --input-placeholder: rgba(110, 58, 82, 0.72);
+            --brand-gradient: linear-gradient(135deg, #E11D48 0%, #BE185D 100%);
+            --btn-shadow: 0 10px 26px rgba(225, 29, 72, 0.34);
+            --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        html.theme-dark, body.theme-dark {
+            --bg-page: radial-gradient(ellipse at 50% 0%, #1F0D1A 0%, #0F070E 65%, #090408 100%);
+            --bezel-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.015) 100%);
+            --bezel-border: rgba(244, 63, 94, 0.28);
+            --bezel-shadow: 0 6px 16px rgba(0, 0, 0, 0.5), 0 28px 64px -16px rgba(0, 0, 0, 0.84), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+            --card-bg: #170D14;
+            --card-border: rgba(244, 63, 94, 0.28);
+            --text-heading: #FFFFFF;
+            --text-body: #DFC2D0;
+            --input-bg: #120910;
+            --input-border: rgba(244, 63, 94, 0.34);
+            --input-text: #FFFFFF;
+            --input-placeholder: rgba(249, 198, 222, 0.68);
+            --brand-gradient: linear-gradient(135deg, #F43F5E 0%, #E11D48 100%);
+            --btn-shadow: 0 10px 28px rgba(244, 63, 94, 0.42);
+        }
+
+        body.smart-admin-login-body {
+            background: var(--bg-page) !important;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+            min-height: 100dvh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            padding: 24px 16px;
+            color: var(--text-heading);
+            position: relative;
+            overflow-x: hidden;
+            transition: background 240ms var(--ease-out), color 200ms ease;
+        }
+
+        /* Ambient Glow Spheres */
+        .ambient-glow-1 {
+            position: fixed;
+            width: 480px;
+            height: 480px;
+            top: -120px;
+            left: -120px;
+            background: radial-gradient(circle, rgba(225, 29, 72, 0.18) 0%, rgba(254, 205, 211, 0.04) 70%, transparent 100%);
+            border-radius: 50%;
+            filter: blur(60px);
+            pointer-events: none;
+            z-index: 0;
+        }
+        .ambient-glow-2 {
+            position: fixed;
+            width: 440px;
+            height: 440px;
+            bottom: -100px;
+            right: -100px;
+            background: radial-gradient(circle, rgba(190, 24, 93, 0.16) 0%, rgba(251, 113, 133, 0.04) 70%, transparent 100%);
+            border-radius: 50%;
+            filter: blur(60px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Main Container */
+        .login-wrapper {
+            width: 100%;
+            max-width: 460px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Top Bar with theme toggle & dashboard link */
+        .login-top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 22px;
+            padding: 0 2px;
+        }
+
+        .back-link,
+        .theme-toggle-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--text-heading);
+            text-decoration: none !important;
+            padding: 8px 14px;
+            border-radius: 12px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            box-shadow: 0 2px 8px rgba(43, 15, 28, 0.06);
+            cursor: pointer;
+            transition: transform 170ms var(--ease-out), border-color 160ms ease, box-shadow 180ms var(--ease-out), color 150ms ease;
+        }
+        @media (hover: hover) and (pointer: fine) {
+            .back-link:hover,
+            .theme-toggle-btn:hover {
+                color: #E11D48;
+                transform: translateY(-1.5px);
+                border-color: rgba(225, 29, 72, 0.55);
+                box-shadow: 0 8px 20px -4px rgba(225, 29, 72, 0.22);
+            }
+        }
+
+        /* Branding Header */
+        .brand-header {
+            text-align: center;
+            margin-bottom: 22px;
+        }
+
+        .brand-icon-box {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 14px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #FFE4E8 0%, #FFFFFF 100%);
+            border: 1px solid var(--card-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--bezel-shadow);
+            transition: transform 200ms var(--ease-out);
+        }
+        html.theme-dark .brand-icon-box {
+            background: linear-gradient(135deg, #24111D 0%, #140A12 100%);
+        }
+        @media (hover: hover) and (pointer: fine) {
+            .brand-icon-box:hover {
+                transform: translateY(-2.5px) scale(1.04);
+            }
+        }
+
+        .brand-title {
+            font-family: 'Poppins', 'Outfit', sans-serif !important;
+            font-size: 26px !important;
+            font-weight: 800 !important;
+            letter-spacing: -0.025em !important;
+            margin: 0 0 6px 0 !important;
+            background: var(--brand-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2 !important;
+            text-align: center !important;
+        }
+
+        .brand-badge {
+            display: inline-block;
+            font-size: 10.5px;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            padding: 4px 13px;
+            border-radius: 999px;
+            background: rgba(225, 29, 72, 0.11);
+            color: #BE185D;
+            border: 1px solid rgba(225, 29, 72, 0.24);
+            margin-top: 4px;
+        }
+        html.theme-dark .brand-badge {
+            background: rgba(244, 63, 94, 0.18);
+            color: #FDA4AF;
+            border-color: rgba(251, 113, 133, 0.34);
+        }
+
+        /* Double-Bezel Card Container */
+        .smart-bezel-shell {
+            padding: 6px;
+            border-radius: 30px;
+            background: var(--bezel-bg);
+            border: 1px solid var(--bezel-border);
+            box-shadow: var(--bezel-shadow);
+            transition: transform 200ms var(--ease-out), box-shadow 220ms var(--ease-out), border-color 180ms ease;
+        }
+        @media (hover: hover) and (pointer: fine) {
+            .smart-bezel-shell:hover {
+                transform: translateY(-2px);
+                border-color: rgba(225, 29, 72, 0.45);
+            }
+        }
+
+        .smart-login-card {
+            background: var(--card-bg) !important;
+            border: 1px solid var(--card-border) !important;
+            border-radius: 24px !important;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+            padding: 32px 28px !important;
+            position: relative;
+        }
+        html.theme-dark .smart-login-card {
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+        }
+
+        .card-welcome-title {
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 4px;
+            color: var(--text-heading);
+            font-family: 'Poppins', sans-serif;
+        }
+        .card-welcome-subtitle {
+            font-size: 13px;
+            line-height: 1.5;
+            color: var(--text-body);
+            margin-bottom: 22px;
+        }
+
+        /* Form elements */
+        .form-group {
+            margin-bottom: 16px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 11.5px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: var(--text-heading);
+            letter-spacing: 0.04em;
+        }
+
+        .input-group-custom {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        .input-group-custom .input-icon {
+            position: absolute;
+            left: 15px;
+            color: #FB7185;
+            font-size: 13px;
+            pointer-events: none;
+            z-index: 5;
+        }
+        .pwd-eye-btn {
+            position: absolute;
+            right: 12px;
+            background: transparent;
+            border: none;
+            color: var(--text-body);
+            padding: 6px;
+            cursor: pointer;
+            z-index: 6;
+            font-size: 13px;
+            transition: color 150ms ease;
+        }
+        .pwd-eye-btn:hover {
+            color: #E11D48;
+        }
+
+        .input-group-custom input.form-control {
+            width: 100% !important;
+            background: var(--input-bg) !important;
+            border: 1px solid var(--input-border) !important;
+            border-radius: 13px !important;
+            padding: 12px 42px !important;
+            font-size: 13.5px !important;
+            font-weight: 500 !important;
+            color: var(--input-text) !important;
+            outline: none !important;
+            transition: border-color 150ms ease, box-shadow 170ms var(--ease-out), background-color 150ms ease !important;
+            height: auto !important;
+        }
+        .input-group-custom input.form-control::placeholder {
+            color: var(--input-placeholder) !important;
+            opacity: 1 !important;
+        }
+        .input-group-custom input.form-control:focus {
+            border-color: #E11D48 !important;
+            box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.18) !important;
+            background: var(--card-bg) !important;
+        }
+
+        /* Submit Button */
+        .btn-smart-submit {
+            width: 100%;
+            background: var(--brand-gradient) !important;
+            border: none !important;
+            border-radius: 14px !important;
+            padding: 13px 22px !important;
+            font-size: 13.5px !important;
+            font-weight: 800 !important;
+            letter-spacing: 0.05em !important;
+            text-transform: uppercase !important;
+            color: #FFFFFF !important;
+            cursor: pointer !important;
+            box-shadow: var(--btn-shadow) !important;
+            transition: transform 180ms var(--ease-out), box-shadow 200ms var(--ease-out) !important;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 22px;
+        }
+        @media (hover: hover) and (pointer: fine) {
+            .btn-smart-submit:hover {
+                transform: translateY(-2.5px);
+                box-shadow: 0 14px 34px rgba(225, 29, 72, 0.46) !important;
+            }
+            .btn-smart-submit:hover .arrow-nudge {
+                transform: translateX(3px);
+            }
+        }
+        .btn-smart-submit .arrow-nudge {
+            transition: transform 170ms var(--ease-out);
+        }
+        .btn-smart-submit:active {
+            transform: scale(0.985);
+        }
+
+        /* Error Notes */
+        .callout.callout-danger {
+            background: rgba(244, 63, 94, 0.1) !important;
+            border: 1px solid rgba(225, 29, 72, 0.3) !important;
+            border-radius: 12px !important;
+            padding: 12px 14px !important;
+            margin-bottom: 16px !important;
+            color: #BE185D !important;
+            font-size: 12.5px !important;
+            font-weight: 600 !important;
+        }
+        html.theme-dark .callout.callout-danger {
+            background: rgba(244, 63, 94, 0.2) !important;
+            color: #FDA4AF !important;
+        }
+
+        /* Footer */
+        .login-footer {
+            text-align: center;
+            margin-top: 22px;
+            font-size: 12px;
+            color: var(--text-body);
+            font-weight: 600;
+        }
+    </style>
+
+    {% block extrastyle %}{% endblock %}
+    {% block extrahead %}{% endblock %}
+</head>
+<body class="smart-admin-login-body">
+
+    <!-- Ambient Decorative Glows -->
+    <div class="ambient-glow-1"></div>
+    <div class="ambient-glow-2"></div>
+
+    <div class="login-wrapper">
+        <!-- Top Nav Bar -->
+        <div class="login-top-bar">
+            <a href="http://localhost:5173/dashboard" class="back-link">
+                <i class="fas fa-arrow-left"></i>
+                <span>User Dashboard</span>
+            </a>
+
+            <button type="button" id="adminThemeToggle" class="theme-toggle-btn" title="Toggle Light / Dark Theme">
+                <i id="themeIcon" class="fas fa-sun" style="color: #F59E0B;"></i>
+                <span id="themeLabel">Light Mode</span>
+            </button>
+        </div>
+
+        <!-- Brand Header -->
+        <div class="brand-header">
+            <div class="brand-icon-box">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M14 2H6C4.89543 2 4 2.89543 4 4V20C4 21.1046 4.89543 22 6 22H18C19.1046 22 20 21.1046 20 20V8L14 2Z" stroke="#E11D48" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M14 2V8H20" stroke="#F43F5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M16 13H8" stroke="#E11D48" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M16 17H8" stroke="#F43F5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="10" cy="9" r="1" fill="#BE185D"/>
+                </svg>
+            </div>
+            <h1 class="brand-title">Smart AI Resume-Analyzer</h1>
+            <span class="brand-badge">Administration Console</span>
+        </div>
+
+        <!-- Double-Bezel Login Card Container -->
+        <div class="smart-bezel-shell">
+            <div class="smart-login-card">
+                <div class="card-welcome-title">System Administrator Sign In</div>
+                <div class="card-welcome-subtitle">Enter your authorized credentials to manage candidates &amp; ATS analytics.</div>
+
+                <form action="{{ app_path }}" method="post">
+                    {% csrf_token %}
+                    {% if user.is_authenticated %}
+                        <div class="callout callout-danger">
+                            <p style="margin:0;">
+                                {% blocktrans trimmed %}
+                                    You are authenticated as {{ username }}, but are not authorized to
+                                    access this page. Would you like to login to a different account?
+                                {% endblocktrans %}
+                            </p>
+                        </div>
+                    {% endif %}
+
+                    {% if form.errors %}
+                        {% if form.username.errors %}
+                            <div class="callout callout-danger"><p style="margin:0;">{{ form.username.errors|striptags }}</p></div>
+                        {% endif %}
+                        {% if form.password.errors %}
+                            <div class="callout callout-danger"><p style="margin:0;">{{ form.password.errors|striptags }}</p></div>
+                        {% endif %}
+                        {% if form.non_field_errors %}
+                            <div class="callout callout-danger"><p style="margin:0;">{{ form.non_field_errors|striptags }}</p></div>
+                        {% endif %}
+                    {% endif %}
+
+                    <!-- Username / Email Field -->
+                    <div class="form-group">
+                        <label for="id_username">Administrator Username or Email</label>
+                        <div class="input-group-custom">
+                            <i class="fas fa-user-shield input-icon"></i>
+                            <input type="text" name="username" class="form-control" placeholder="admin@example.com" autofocus autocapitalize="none" autocomplete="username" maxlength="150" required id="id_username" value="{{ form.username.value|default_if_none:'' }}">
+                        </div>
+                    </div>
+
+                    <!-- Password Field with Eye Toggle -->
+                    <div class="form-group">
+                        <label for="id_password">Security Password</label>
+                        <div class="input-group-custom">
+                            <i class="fas fa-key input-icon"></i>
+                            <input type="password" name="password" class="form-control" placeholder="Enter your password" autocomplete="current-password" required id="id_password">
+                            <button type="button" id="togglePwdBtn" class="pwd-eye-btn" aria-label="Show password">
+                                <i id="togglePwdIcon" class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn-smart-submit">
+                        <span>Access Admin Portal</span>
+                        <i class="fas fa-arrow-right arrow-nudge"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="login-footer">
+            <p style="margin:0;">Smart AI Resume-Analyzer &copy; 2026 &bull; Secure Enterprise ATS Engine</p>
+        </div>
+    </div>
+
+    <!-- Theme & Password Toggle Script (Synced with React App) -->
+    <script>
+        (function() {
+            var themeBtn = document.getElementById('adminThemeToggle');
+            var themeIcon = document.getElementById('themeIcon');
+            var themeLabel = document.getElementById('themeLabel');
+
+            function applyTheme(isDark) {
+                if (isDark) {
+                    document.documentElement.classList.add('theme-dark', 'smart-admin-dark');
+                    document.body.classList.add('theme-dark', 'smart-admin-dark');
+                    if (themeIcon) {
+                        themeIcon.className = 'fas fa-moon';
+                        themeIcon.style.color = '#FDA4AF';
+                    }
+                    if (themeLabel) themeLabel.textContent = 'Dark Mode';
+                } else {
+                    document.documentElement.classList.remove('theme-dark', 'smart-admin-dark');
+                    document.body.classList.remove('theme-dark', 'smart-admin-dark');
+                    if (themeIcon) {
+                        themeIcon.className = 'fas fa-sun';
+                        themeIcon.style.color = '#F59E0B';
+                    }
+                    if (themeLabel) themeLabel.textContent = 'Light Mode';
+                }
+            }
+
+            var savedTheme = 'light';
+            try { savedTheme = localStorage.getItem('smart_resume_theme') || 'light'; } catch (e) {}
+            applyTheme(savedTheme === 'dark');
+
+            if (themeBtn) {
+                themeBtn.addEventListener('click', function() {
+                    var newDark = !document.documentElement.classList.contains('smart-admin-dark');
+                    applyTheme(newDark);
+                    try { localStorage.setItem('smart_resume_theme', newDark ? 'dark' : 'light'); } catch (e) {}
+                });
+            }
+
+            window.addEventListener('storage', function(e) {
+                if (e && e.key === 'smart_resume_theme') {
+                    applyTheme(e.newValue === 'dark');
+                }
+            });
+
+            var pwdInput = document.getElementById('id_password');
+            var togglePwdBtn = document.getElementById('togglePwdBtn');
+            var togglePwdIcon = document.getElementById('togglePwdIcon');
+            if (pwdInput && togglePwdBtn && togglePwdIcon) {
+                togglePwdBtn.addEventListener('click', function() {
+                    var showing = pwdInput.type === 'text';
+                    pwdInput.type = showing ? 'password' : 'text';
+                    togglePwdIcon.className = showing ? 'fas fa-eye' : 'fas fa-eye-slash';
+                    togglePwdBtn.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
+                });
+            }
+        })();
+    </script>
+</body>
+</html>

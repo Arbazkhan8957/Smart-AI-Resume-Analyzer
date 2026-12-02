@@ -1,0 +1,5 @@
+.env
+*.sqlite3
+*.db
+legacy_*.db
+__pycache__/
